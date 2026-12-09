@@ -26,6 +26,8 @@ set -g renumber-windows on
 # use 256 colors
 set -g default-terminal "tmux-256color"
 set -ag terminal-overrides ",xterm-256color:RGB"
+# Pass OSC 8 hyperlinks through to the outer terminal (Alacritty supports them)
+set -as terminal-features ",xterm*:hyperlinks"
 
 # change tmux bar colors
 set -g status-bg '#666666'
