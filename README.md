@@ -58,17 +58,17 @@ Link targets are the ones `bin/dotfiles-symlink` creates. `~/.config` is `$XDG_C
 | `sublime_text/` | Sublime Text user settings. | `sublime_text/User/` → `~/Library/Application Support/Sublime Text/Packages/User` (macOS only, and only if the Sublime Text folder already exists) |
 | `aider/` | aider config, set up for a local LM Studio model. | `aider/aider.conf.yml` → `~/.aider.conf.yml` |
 | `claude/` | Claude Code settings: status line, a sound on Stop, model and theme. | Not linked. The `claude()` wrapper in `zsh/aliases` passes it with `--settings "$DOTFILES/claude/settings.json"`. Its status line runs `~/dev/dotfiles/bin/claude-statusline`. |
-| `launchd/` | A launchd agent that runs `bin/backup-llm-chats` every 6 hours. | Not linked. I install it by hand into `~/Library/LaunchAgents`. The plist hardcodes the script path (`/Users/oliver.lorton/dev/dotfiles/bin/backup-llm-chats`), so I check it first. |
+| `launchd/` | A launchd agent that runs `bin/backup-llm-chats` every 6 hours. | Not linked. It has to be installed by hand into `~/Library/LaunchAgents`. The plist hardcodes the script path (`/Users/oliver.lorton/dev/dotfiles/bin/backup-llm-chats`). |
 | `bin/` | Scripts, see [Scripts](#scripts). | Not linked. `zsh/path` adds `$DOTFILES/bin` to `PATH`. |
 | `.githooks/` | This repo's git hooks, see [Checks and hooks](#checks-and-hooks). | Not linked. `bin/dotfiles-symlink` sets this repo's `core.hooksPath` to it. |
 | `Brewfile` | Homebrew packages: CLI tools, languages and services such as PostgreSQL, MariaDB and Redis. | Not linked. Used by `brew bundle`. `Brewfile.lock.json` is gitignored. |
 
 ## Local overrides
 
-I keep per-machine settings in files that git does not track:
+Per-machine settings go in files that git does not track:
 
 - `zsh/local` → `~/.zshrc-local`: gitignored, and created by `bin/dotfiles-symlink` if missing. `zsh/zshrc.symlink` sources it after `vars`, `aliases`, `zsh-features`, `3rd-party` and `path`, so it can override them (for example `CMUS_LIBRARY_DIR` from `zsh/vars`).
-- `~/.gitconfig.local`: not part of the repo; I create it by hand. `git/gitconfig.symlink` includes it.
+- `~/.gitconfig.local`: not part of the repo, and not created by the setup script. `git/gitconfig.symlink` includes it.
 - `alacritty/local.toml`: gitignored. `alacritty/alacritty.toml` imports it last.
 
 `~/.tmux.os.conf` is not a hand-edited override. It is the OS-specific tmux file (`tmux/tmux-macosx.conf.symlink` or `tmux/tmux-linux.conf.symlink`) that the setup script links, and `tmux/tmux.conf.symlink` sources it when it exists. Running the setup script again replaces it.
@@ -127,7 +127,7 @@ Misc:
 
 ## Checks and hooks
 
-- `.githooks/post-commit` runs after each commit in this repo, because `bin/dotfiles-symlink` sets `core.hooksPath` to `.githooks`. It checks the files changed in the last commit: Black on Python files and ShellCheck (errors only) on shell scripts, skipping either tool if it isn't installed. It also adds a missing trailing newline to the files it checks, which leaves an uncommitted change. To check every tracked file instead, I run `.githooks/post-commit --all`.
+- `.githooks/post-commit` runs after each commit in this repo, because `bin/dotfiles-symlink` sets `core.hooksPath` to `.githooks`. It checks the files changed in the last commit: Black on Python files and ShellCheck (errors only) on shell scripts, skipping either tool if it isn't installed. It also adds a missing trailing newline to the files it checks, which leaves an uncommitted change. `.githooks/post-commit --all` checks every tracked file instead.
 - `bin/dotfiles-check` lists missing CLI tools and how to install them.
 - `git/hooks/pre-commit` is an older hook template for other repos, installed with `bin/installgithooks`. It blocks commits on branches listed in `git/fail_branches` and commits whose diff contains a word from `git/fail_words`. It still refers to `~/.dotfiles`.
 
