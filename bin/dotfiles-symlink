@@ -4,7 +4,6 @@
 set -Eeuo pipefail
 
 DOTFILES_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && cd .. && pwd)
-DISABLE_DESKTOP_SYMLINKS_FILE="$DOTFILES_ROOT/.disable_desktop_symlinks"
 source "${DOTFILES_ROOT}/zsh/vars"
 
 ANSI_RESET="\033[0m"
@@ -58,17 +57,9 @@ symlink_dotfile() {
 }
 
 parse_params() {
-    # default values of variables set from params
-    if [[ -f $DISABLE_DESKTOP_SYMLINKS_FILE ]]; then
-        ALLOW_DESKTOP=0
-    else
-        ALLOW_DESKTOP=1
-    fi
-
     while :; do
         case "${1-}" in
         -v | --verbose) set -x ;;
-        --remote) ALLOW_DESKTOP=0 ;;
         -?*) die "Unknown option: $1" ;;
         *) break ;;
         esac
@@ -124,15 +115,8 @@ cli_tasks() {
 }
 
 desktop_tasks() {
-    # XDG User dirs
-    [[ $OSTYPE == "linux"* ]] && symlink_dotfile "xdg/user-dirs.dirs" "$XDG_CONFIG_HOME/user-dirs.dirs"
-
     # Cmus
     symlink_dotfile "cmus/rc" "$XDG_CONFIG_HOME/cmus/rc"
-
-    # i3
-    [[ $OSTYPE == "linux"* ]] && symlink_dotfile "i3/config" "$XDG_CONFIG_HOME/i3/config"
-    [[ $OSTYPE == "linux"* ]] && symlink_dotfile "i3blocks" "$XDG_CONFIG_HOME/i3blocks"
 
     # Alacritty
     symlink_dotfile "alacritty/" "$XDG_CONFIG_HOME/alacritty"
@@ -143,13 +127,8 @@ desktop_tasks() {
 
 parse_params "$@"
 set_git_config_for_dotfiles
-if [[ $ALLOW_DESKTOP == 1 ]]; then
-    cli_tasks
+cli_tasks
+if [[ $OSTYPE == "darwin"* ]]; then
     desktop_tasks
-else
-    touch "$DISABLE_DESKTOP_SYMLINKS_FILE"
-    echo "Only symlinking server/remote dotfiles."
-    echo "To disable delete $DISABLE_DESKTOP_SYMLINKS_FILE"
-    cli_tasks
 fi
 "${DOTFILES_ROOT}/bin/dotfiles-check" || exit 0

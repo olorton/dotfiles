@@ -31,7 +31,7 @@ TOOLS_TO_CHECK=(
     tig
 )
 
-if [[ ! -f "$DOTFILES/.disable_desktop_symlinks" ]]; then
+if [[ $OSTYPE == "darwin"* ]]; then
     TOOLS_TO_CHECK+=(
         cmus
         flac
@@ -132,13 +132,6 @@ get_install_suggestion() {
                 suggestion="Install 'shellcheck' using your system's package manager."
             fi
             ;;
-        "xrandr")
-            case "$OS" in
-                "debian"|"ubuntu") suggestion="$install_cmd x11-xserver-utils" ;;
-                "fedora"|"arch") suggestion="$install_cmd xorg-xrandr" ;;
-                "macos") suggestion="Not applicable on macOS." ;;
-            esac
-            ;;
         *) # For tools with consistent names, provide the default package manager command.
             if [[ "$install_cmd" != "your_package_manager" ]]; then
                 suggestion="$install_cmd $tool"
@@ -178,10 +171,6 @@ for tool in "${TOOLS_TO_CHECK[@]}"; do
     if [ "$found" = true ]; then
         echo -e "${GREEN}${CHECK_MARK}${NC}  $tool"
     else
-        # Skip suggesting for tools not applicable to the current OS.
-        if [[ "$tool" == "xrandr" && "$OS" == "macos" ]] || [[ "$tool" == "i3" && "$OS" == "macos" ]]; then
-            continue
-        fi
         echo -e "${RED}${CROSS_MARK}${NC}  $tool"
         get_install_suggestion "$tool"
         all_found=false

@@ -1,3 +1,0 @@
-# Rather than disabling/uninstalling xdg-dirs, I have had better successs by
-# just having the service running, and setting enabled to false
-enabled=false
