@@ -86,6 +86,9 @@ cli_tasks() {
     mkdir -p "$HOME/.vim/tmp/{undo,backup}"
     symlink_dotfile "vim/vimrc.symlink" "$HOME/.vimrc"
     symlink_dotfile "vim/vimrc_basic.symlink" "$HOME/.vimrc_basic"
+    if [ ! -f "$DOTFILES_ROOT/vim/local.vim" ]; then
+        echo '" Machine-local Vim settings (not tracked by git)' > "$DOTFILES_ROOT/vim/local.vim"
+    fi
 
     # Nvim
     mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/tmp/{undo,backup}
@@ -94,6 +97,9 @@ cli_tasks() {
         rm -rf "$nvim_conf"
     fi
     symlink_dotfile "nvim" "$XDG_CONFIG_HOME/nvim"
+    if [ ! -f "$DOTFILES_ROOT/nvim/lua/local.lua" ]; then
+        echo "-- Machine-local Neovim settings (not tracked by git)" > "$DOTFILES_ROOT/nvim/lua/local.lua"
+    fi
 
     # Zsh
     symlink_dotfile "zsh/zshrc.symlink" "$HOME/.zshrc"
@@ -101,6 +107,8 @@ cli_tasks() {
         echo "# vim: ft=zsh" > "$DOTFILES_ROOT/zsh/local"
     fi
     symlink_dotfile "zsh/local" "$HOME/.zshrc-local"
+    # Machine-local scripts (git-ignored), added to PATH by zsh/path
+    mkdir -p "$DOTFILES_ROOT/bin/local"
     # Remove any old oh-my-zsh installs
     rm -rf "$HOME/.oh-my-zsh/"
 

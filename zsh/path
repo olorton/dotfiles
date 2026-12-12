@@ -45,6 +45,7 @@ chk_cmd "go" && build_path "$(go env GOPATH)/bin" || build_path "/usr/local/go/b
 build_path "$HOME/.lmstudio/bin"
 # My stuff
 build_path "$DOTFILES/bin"
+build_path "$DOTFILES/bin/local" # Machine-local scripts (git-ignored), ahead of the shared ones
 build_path "$HOME/bin"
 
 # Note: NPM path is set in $DOTFILES/zsh/3rd-party

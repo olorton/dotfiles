@@ -39,3 +39,8 @@ require("lazy").setup("plugins", {
 
 require("keymaps")
 require("file_specific")
+
+-- Machine-local settings (git-ignored), loaded last so they override the above
+if (vim.uv or vim.loop).fs_stat(vim.fn.stdpath("config") .. "/lua/local.lua") then
+    require("local")
+end

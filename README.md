@@ -156,5 +156,4 @@ defaults -currentHost write -g AppleFontSmoothing -int 0
 
 ## TODO
 
-- Configure local includes for `vim`, `nvim` and `bin`, as already exist for `zsh` and `alacritty`.
 - Show the Python virtual environment in the shell prompt (for example from Poetry or `$VIRTUAL_ENV`).
