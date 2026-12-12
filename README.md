@@ -26,7 +26,7 @@ pyenv install "$(cat ~/.python-version)"
 source ~/.zshrc
 ```
 
-On Linux, I install the tools with the system package manager instead of steps 1 and 3; `bin/dotfiles-check` prints a suggested install command for each missing tool.
+On Linux, `bin/dotfiles-check` suggests an apt, dnf or pacman command for each missing tool.
 
 ### What `bin/dotfiles-symlink` does
 
