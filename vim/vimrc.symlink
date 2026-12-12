@@ -16,3 +16,9 @@ call plug#end()
 set undodir=~/.vim/tmp/undo//
 source ~/.vimrc_basic
 colorscheme everforest
+
+" Machine-local settings (git-ignored), loaded last so they override the above
+let s:local_vimrc = fnamemodify(resolve(expand('<sfile>:p')), ':h') . '/local.vim'
+if filereadable(s:local_vimrc)
+    execute 'source' fnameescape(s:local_vimrc)
+endif
